@@ -2,14 +2,40 @@
 (function(){
   var loader=document.getElementById('loader'), pct=document.getElementById('pct');
   var done=false;
-  function hideLoader(){ if(done) return; done=true; loader.classList.add('done'); setTimeout(function(){ loader.style.display='none'; },700); }
+  function hideLoader(){ if(done) return; done=true; loader.classList.add('done'); setTimeout(function(){ loader.style.display='none'; },700); if(typeof onLoaderDone==='function'){ var f=onLoaderDone; onLoaderDone=null; f(); } }
   var n=0, t=setInterval(function(){ n+=Math.floor(Math.random()*14)+6; if(n>=100){ n=100; clearInterval(t); setTimeout(hideLoader,250); } pct.textContent=n+'%'; },90);
   setTimeout(hideLoader,2500); // failsafe
 
+  // Lenis smooth scroll — the "lenis" the site was missing. All wheel scrolling
+  // glides; ScrollTrigger is driven from Lenis so pins stay in sync.
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenis=null;
+  if(window.Lenis && !reduceMotion){
+    lenis=new Lenis({duration:1.15,smoothWheel:true});
+    window.__lenis=lenis;
+    lenis.on('scroll',function(){ if(window.ScrollTrigger) ScrollTrigger.update(); });
+    if(window.gsap){ gsap.ticker.add(function(time){ lenis.raf(time*1000); }); gsap.ticker.lagSmoothing(0); }
+    else { var _raf=function(time){ lenis.raf(time); requestAnimationFrame(_raf); }; requestAnimationFrame(_raf); }
+    if(location.hash){ setTimeout(function(){ lenis.scrollTo(location.hash,{immediate:true}); },50); }
+  }
+  function smoothTo(target){
+    if(lenis){ lenis.scrollTo(target,{duration:1.4}); }
+    else if(typeof target==='number'){ window.scrollTo({top:target,behavior:'smooth'}); }
+    else { var el=document.querySelector(target); if(el) el.scrollIntoView({behavior:'smooth'}); }
+  }
+
   var menu=document.getElementById('menu');
-  document.getElementById('menuBtn').addEventListener('click',function(){ menu.classList.add('open'); });
-  document.getElementById('menuClose').addEventListener('click',function(){ menu.classList.remove('open'); });
-  menu.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click',function(){ menu.classList.remove('open'); }); });
+  document.getElementById('menuBtn').addEventListener('click',function(){ menu.classList.add('open'); if(lenis) lenis.stop(); });
+  document.getElementById('menuClose').addEventListener('click',function(){ menu.classList.remove('open'); if(lenis) lenis.start(); });
+  menu.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click',function(){ menu.classList.remove('open'); if(lenis) lenis.start(); }); });
+  // In-page anchors glide through Lenis instead of jumping
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(h==='#top'){ e.preventDefault(); smoothTo(0); }
+      else if(h.length>1 && document.querySelector(h)){ e.preventDefault(); menu.classList.remove('open'); if(lenis) lenis.start(); smoothTo(h); }
+    });
+  });
 
   // Header colour flip on cream sections
   var header=document.getElementById('siteHeader');
@@ -29,12 +55,27 @@
   var newsForm=document.getElementById('newsForm');
   if(newsForm){ newsForm.addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('newsDone').hidden=false; }); }
   var backTop=document.getElementById('backTop');
-  if(backTop){ backTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  if(backTop){ backTop.addEventListener('click',function(){ smoothTo(0); }); }
 
   if(!window.gsap){ return; } // graceful: page still works, no pin/horizontal
   gsap.registerPlugin(ScrollTrigger);
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=reduceMotion;
   if(reduce){ return; }
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+
+  // Load-in: hero headline, image and header ease in once the loader lifts
+  var onLoaderDone=function(){
+    gsap.from('#heroBase .hero-img-wrap',{scale:1.12,duration:1.6,ease:'power3.out'});
+    gsap.from('.hero-head span',{y:60,opacity:0,filter:'blur(8px)',stagger:.12,duration:1.1,ease:'power3.out'});
+    gsap.from('.hero-bottom-label, .hero-bottom-copy, .hero-clock, .sunmoon, .explore',{opacity:0,y:20,stagger:.08,duration:.9,ease:'power2.out',delay:.3});
+    gsap.from('#siteHeader',{y:-24,opacity:0,duration:.8,ease:'power2.out'});
+  };
+  // Parallax on the big photos — slow drift while scrolling
+  [['.fullbleed img',-8,8,1.15],['.closing>img',-8,8,1.15],['.story-img img',-5,5,1.12]].forEach(function(cfg){
+    document.querySelectorAll(cfg[0]).forEach(function(el){
+      gsap.fromTo(el,{yPercent:cfg[1],scale:cfg[3]},{yPercent:cfg[2],scale:cfg[3],ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+  });
 
   // ---------- HERO: clock 11:00 -> 22:00, day -> evening, 3 stages, exploded view ----------
   var heroPin=document.getElementById('heroPin');
