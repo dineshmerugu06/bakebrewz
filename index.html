@@ -7,9 +7,9 @@
 <meta name="description" content="Bakebrewz — bakery & cafe in KPHB Phase 6, Hyderabad. Signature sandwich, sizzling brownie, golden waffle, cloud coffee and designer celebration cakes. Order on WhatsApp.">
 <meta name="theme-color" content="#0c0707">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0707'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-style='italic' font-size='36' fill='%23feeac6' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
-<body>
+<body data-page="home">
 <div id="loader" role="status" aria-label="Loading Bakebrewz"><div class="word">Bakebrewz</div><div class="pct" id="pct">0%</div></div>
 
 <header id="siteHeader">
@@ -18,135 +18,192 @@
   <div class="right"><a href="https://www.instagram.com/bakebrewz" target="_blank" rel="noopener">@bakebrewz</a><a class="pill" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20to%20order." target="_blank" rel="noopener">WhatsApp Order</a></div>
 </header>
 
-<div class="explore" aria-hidden="true"><span>Explore</span></div>
+<a class="explore" href="#signatures" aria-label="Explore the signatures"><span>Explore ↓</span></a>
 
 <div id="menu" role="dialog" aria-label="Menu">
   <button class="close" id="menuClose">× Close</button>
-  <div class="menu-img"><img src="assets/hero-sandwich.webp" alt="Signature Bakebrewz sandwich"></div>
+  <a class="menu-wordmark" href="#top">Bakebrewz</a>
+  <div class="menu-right"><a href="https://www.instagram.com/bakebrewz" target="_blank" rel="noopener">@bakebrewz</a><a class="pill" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20to%20order." target="_blank" rel="noopener">WhatsApp Order</a></div>
+  <div class="menu-img"><img src="assets/hero-sandwich.webp" alt="Signature Bakebrewz sandwich, glowing in the evening light"></div>
   <nav>
-    <a href="#signatures">Signatures •</a>
-    <a href="#story">Our story</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#visit">Visit us</a>
-    <a href="https://wa.me/919163532292" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a href="#signatures" style="--off:0px">Signatures <span class="new-dot">•</span></a>
+    <a href="materia.html" style="--off:120px">Making</a>
+    <a href="#story" style="--off:200px">About us</a>
+    <a href="#stories" style="--off:40px">Stories</a>
+    <a href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20a%20cake%20for%20a%20celebration." target="_blank" rel="noopener" style="--off:130px">For celebrations</a>
   </nav>
-  <div class="contact">Call / WhatsApp: 91635 32292</div>
+  <div class="contact">Contact: <a href="https://wa.me/919163532292" target="_blank" rel="noopener">Write to Bakebrewz</a></div>
 </div>
 
 <main id="top">
-  <!-- 1. PINNED HERO -->
+  <!-- 1. PINNED HERO — Latente hero, Bakebrewz room -->
   <section class="hero-pin" id="heroPin" aria-label="Bakebrewz hero">
-    <div class="hero-stage hero-stage-1" id="heroStage1">
-      <div class="hero-img-wrap"><img id="heroImg" src="assets/hero-sandwich.webp" alt="Signature Bakebrewz sandwich — Caprese in focaccia, melted cheese, tomato and basil"></div>
-      <div class="hero-copy">
-        <h1><span class="script-line">Slice. Sip.</span><span class="type-display">Savour.</span></h1>
-        <p class="hero-sub">The cafe was just about finished. Then you found the sandwich that made you move your favourite chair, clear a corner by the window and invite someone over for a closer look.</p>
+    <!-- base: the room, day to evening -->
+    <div class="hero-stage hero-base" id="heroBase">
+      <div class="hero-img-wrap"><img id="heroImg" src="assets/cafe-scene.webp" alt="Bakebrewz cafe in the evening — red booth, armchair, cake display case, signature sandwich on a wooden table"></div>
+      <div class="hero-glow" id="heroGlow"></div>
+      <h1 class="hero-head"><span>Slice.</span><span>Sip.</span><span>Savour.</span></h1>
+      <div class="sunmoon" id="sunmoon" aria-hidden="true">
+        <span class="sm-label on" id="smDay">By day</span><span class="sm-sun">☀</span>
+        <span class="sm-line"><i id="smFill"></i></span><span class="sm-moon">☾</span>
+        <span class="sm-label" id="smEvening">By evening</span>
       </div>
-      <div class="hero-meta"><span class="hero-label">01 / Bakebrewz — KPHB Phase 6</span><span class="hero-clock" id="heroClock">Morning</span></div>
+      <p class="hero-bottom-label">Bakes</p>
+      <p class="hero-bottom-copy">The cafe was just about finished. Then you found the sandwich that made you move your favourite chai, and the one that made you stay in it.</p>
+      <div class="hero-clock" id="heroClock">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <g fill="currentColor"><circle cx="30" cy="4" r="1.6"/><circle cx="43" cy="7.5" r="1.6"/><circle cx="52.5" cy="17" r="1.6"/><circle cx="56" cy="30" r="1.6"/><circle cx="52.5" cy="43" r="1.6"/><circle cx="43" cy="52.5" r="1.6"/><circle cx="30" cy="56" r="1.6"/><circle cx="17" cy="52.5" r="1.6"/><circle cx="7.5" cy="43" r="1.6"/><circle cx="4" cy="30" r="1.6"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="17" cy="7.5" r="1.6"/></g>
+          <line id="handHour" x1="30" y1="30" x2="30" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <line id="handMin" x1="30" y1="30" x2="30" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <span class="digital" id="heroDigital">11:00</span>
+      </div>
     </div>
-    <div class="hero-stage hero-stage-2" id="heroStage2">
-      <div class="hero-img-wrap"><img src="assets/hero-sandwich.webp" alt="" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="type-tag">Take the long way around</p>
-        <h2 class="type-display" style="font-size:calc(64 * var(--ut));margin-top:calc(14 * var(--ut))">How the sandwich<br>comes together</h2>
-        <p class="hero-sub">Artisanal bread, garden vegetables and a gourmet sauce — simple ingredients, put together by hand. Follow the three points for a closer look.</p>
-      </div>
+    <!-- stage 01 -->
+    <div class="hero-stage hero-step" id="heroStep1">
+      <div class="hero-img-wrap"><img src="assets/hero-sandwich.webp" alt="" aria-hidden="true" style="object-position:70% 50%"></div>
+      <p class="step-label">Bread</p>
+      <div class="step-copy"><h2 class="type-display">Follow the crumb,<br>not the crust</h2><p>Artisanal bread, fresh tomatoes, mozzarella and basil. Simple ingredients. Extraordinary experience.</p></div>
+      <p class="step-num">01</p><p class="step-name">The bake</p>
+      <p class="step-clock">22:00</p>
+    </div>
+    <!-- stage 02 -->
+    <div class="hero-stage hero-step" id="heroStep2">
+      <div class="hero-img-wrap"><img src="assets/hero-sandwich.webp" alt="" aria-hidden="true" style="object-position:30% 50%"></div>
+      <p class="step-label">Handwork</p>
+      <div class="step-copy"><h2 class="type-display">Baked fresh,<br>every morning</h2><p>Freshly baked breads, artisan pastries and signature croissants. Small-batch, handpicked ingredients, hygienic preparation.</p></div>
+      <p class="step-num">02</p><p class="step-name">The work</p>
+      <p class="step-clock">22:00</p>
+    </div>
+    <!-- stage 03 -->
+    <div class="hero-stage hero-step" id="heroStep3">
+      <div class="hero-img-wrap"><img src="assets/hero-sandwich.webp" alt="" aria-hidden="true" style="object-position:50% 20%"></div>
+      <p class="step-label">Evening</p>
+      <div class="step-copy"><h2 class="type-display">Your chai<br>can wait a little</h2><p>The cafe looks good. The company is even better. Order a sizzling brownie, put your phone down, and let the evening start the way it should.</p></div>
+      <p class="step-num">03</p><p class="step-name">The glow</p>
+      <p class="step-clock">22:00</p>
+    </div>
+    <!-- final: exploded view with hotspots -->
+    <div class="hero-stage hero-exploded" id="heroExploded">
+      <div class="hero-img-wrap"><img src="assets/hero-sandwich.webp" alt="Signature Bakebrewz sandwich, close up"></div>
       <div class="hero-hotspots">
-        <div class="sunmoon" aria-hidden="true"><span>☀</span><span class="line"></span><span>☾</span></div>
         <div class="hotspot"><i></i><div><b>Artisanal bread</b><small>Balanced crust, soft inside</small></div></div>
         <div class="hotspot"><i></i><div><b>Garden filling</b><small>Tomato, mozzarella &amp; basil</small></div></div>
         <div class="hotspot"><i></i><div><b>Gourmet sauce</b><small>Fresh, handpicked ingredients</small></div></div>
       </div>
-      <div class="hero-meta"><span class="hero-label">02 / The signature</span><span class="hero-clock">Evening</span></div>
+      <div class="sunmoon sunmoon-centre" aria-hidden="true"><span class="sm-sun">☀</span><span class="sm-line"><i style="height:100%"></i></span><span class="sm-moon">☾</span></div>
+      <div class="exploded-copy">
+        <h2 class="type-display">How the sandwich<br>comes together</h2>
+        <p>Artisanal bread, fresh tomatoes, mozzarella and basil, garden vegetables and gourmet sauce. Follow the layers, and you can see how the sandwich slots together.</p>
+      </div>
+      <p class="exploded-state">By evening</p>
     </div>
   </section>
 
-  <!-- 2. STORY -->
+  <!-- 2. STORY — cream -->
   <section class="cream section story" id="story">
-    <p class="type-tag">Our story — KPHB, Hyderabad</p>
-    <h2 class="type-display reveal"><span class="swash">Same flavour.</span><br>Fresh new look.</h2>
+    <h2 class="type-display reveal"><span class="line"><span class="swash">S</span>ame flavour,</span><span class="line indent-1">fresh new</span><span class="line indent-2">look.</span></h2>
     <div class="story-grid">
       <div class="story-body reveal">
-        <p>“</p>
-        <p>Bakebrewz is run by Nandita — culinary chef and consultant, cake artist, and a former guest chef with Marriott. The same hands that craft the small-batch bakes and curated brews, with Marriott and Hyatt behind the work, and FSSAI registration behind the kitchen.</p>
-        <p>It began as TASTYSLOP. In February 2026 the name changed to Bakebrewz. The taste did not.</p>
-        <div class="attrib"><span class="face">N</span><div><b>Nandita</b><br><span style="color:#584d3f">Culinary Chef, Bakebrewz</span></div></div>
+        <p class="quote-mark">“</p>
+        <p>Bakebrewz began as TASTYSLOP, a home kitchen run by Nandita — culinary chef and consultant, cake artist, and a former guest chef with Marriott. In February 2026 the name changed to Bakebrewz. The taste did not.</p>
+        <p>Women-led, FSSAI registered, and built on the same promise since the first bake: trust and quality.</p>
+        <div class="attrib"><span class="face">N</span><div><b>Nandita</b><br><span style="color:#584d3f">Founder &amp; Chef</span></div></div>
       </div>
-      <figure class="story-img reveal"><img src="assets/golden-waffle.webp" alt="Golden Delight Waffle being dipped in chocolate at Bakebrewz"><figcaption>Golden Delight Waffle — made in KPHB</figcaption></figure>
+      <figure class="story-img reveal"><img src="assets/golden-waffle.webp" alt="Golden Delight Waffle being dipped in chocolate at Bakebrewz">
+        <span class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#stampCircle">BAKED FRESH IN KPHB • TRUST &amp; QUALITY • </textPath></text></svg><b>B</b></span>
+        <figcaption>Golden Delight Waffle — made in KPHB</figcaption>
+      </figure>
+      <figure class="story-img story-img-small reveal"><img src="assets/designer-cake.webp" alt="Designer celebration cake at Bakebrewz"><figcaption>Designer celebration cakes — made to order</figcaption></figure>
+    </div>
+    <div class="process reveal">
+      <p class="type-tag">Process</p>
+      <p>Everything starts with small-batch baking. Freshly baked breads, handpicked ingredients and hygienic preparation — taste and trust before the bake is ever served.</p>
+      <p>Each cake is made to order, themed for the day it celebrates. Designer celebration cakes, bento cakes and artisan pastries, finished by hand.</p>
+      <a href="materia.html">How a cake is made ↗</a>
     </div>
   </section>
+  <div class="fullbleed"><img src="assets/cafe-scene.webp" alt="Inside Bakebrewz in the evening — booth, armchair and the cake display case" style="object-position:20% 80%"></div>
 
-  <!-- 3. WORKSHOP -->
-  <section class="cream section workshop">
-    <p class="type-tag">The kitchen</p>
-    <h3 class="type-display reveal">The same idea in five forms</h3>
-    <div class="steps">
-      <div class="step reveal"><div class="n">01</div><p>Every piece is made in KPHB Phase 6, Hyderabad.</p></div>
-      <div class="step reveal"><div class="n">02</div><p>We start with bread, cake and coffee — small-batch, every day.</p></div>
-      <div class="step reveal"><div class="n">03</div><p>Designer cakes are made to order — themed, kids, wedding &amp; engagement.</p></div>
-      <div class="step reveal"><div class="n">04</div><p>Sandwiches are fresh, with handpicked ingredients and hygienic preparation.</p></div>
-      <div class="step reveal"><div class="n">05</div><p>Order on WhatsApp or call — then collect in store.</p></div>
-    </div>
-  </section>
-
-  <!-- 4. COLLECTION -->
+  <!-- 3. COLLECTION — dark, pinned horizontal -->
   <section class="collection" id="signatures">
-    <div class="collection-head">
-      <div><p class="type-tag">The Spread</p><h2 class="type-display reveal">Five signatures,<br>two states</h2></div>
-      <p class="type-ui" style="max-width:calc(320 * var(--ut));color:#d8c9ae">Morning bake, evening glow. Hover a card to see it in the evening light — then order it on WhatsApp.</p>
-    </div>
     <div id="collectionPin">
-      <div class="collection-track" id="collectionTrack">
-        <article class="card"><figure><img src="assets/hero-sandwich.webp" alt="Signature Bakebrewz Sandwich — Caprese in focaccia"><span class="state">Morning • Evening</span></figure><h3>Signature Sandwich</h3><p>Caprese in focaccia. Artisanal bread, fresh tomatoes, mozzarella &amp; basil, gourmet sauce.</p><a class="order" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Signature%20Sandwich.">Order on WhatsApp →</a></article>
-        <article class="card"><figure><img src="assets/sizzling-brownie.webp" alt="Sizzling brownie with vanilla ice cream and chocolate sauce"><span class="state">Morning • Evening</span></figure><h3>Sizzling Brownie</h3><p>On a hot plate, with vanilla ice cream and chocolate sauce poured over.</p><a class="order" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Sizzling%20Brownie.">Order on WhatsApp →</a></article>
-        <article class="card"><figure><img src="assets/golden-waffle.webp" alt="Golden Delight Waffle dipped in chocolate"><span class="state">Morning • Evening</span></figure><h3>Golden Delight Waffle</h3><p>Golden waffle, dipped in chocolate. A cafe favourite, made in store.</p><a class="order" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Golden%20Delight%20Waffle.">Order on WhatsApp →</a></article>
-        <article class="card"><figure><img src="assets/cloud-coffee.webp" alt="Cloud Coffee Brew — iced coffee"><span class="state">Morning • Evening</span></figure><h3>Cloud Coffee Brew</h3><p>Iced coffee, brewed in store. The sip in Slice. Sip. Savour.</p><a class="order" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20a%20Cloud%20Coffee%20Brew.">Order on WhatsApp →</a></article>
-        <article class="card"><figure><img src="assets/designer-cake.webp" alt="Designer celebration cake — two-tier pink cake with flowers and a fairy topper"><span class="state">Made to order</span></figure><h3>Designer Celebration Cakes</h3><p>Themed, kids, baby shower, wedding &amp; engagement cakes — designed for your day.</p><a class="order" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20a%20designer%20celebration%20cake.">Ask on WhatsApp →</a></article>
+      <div class="collection-intro">
+        <p class="type-tag">The Spread</p>
+        <h2 class="type-display reveal"><span>The same idea</span><span>in</span><span class="indent">five forms</span></h2>
+        <p class="type-ui">Every bake starts the same way: one dough and a flavour you never forget. Then they part ways. One is a sandwich, one is a brownie, one waits for the celebration.</p>
+        <a class="under" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20show%20me%20all%20signatures." target="_blank" rel="noopener">All signatures ↗</a>
+      </div>
+      <div class="collection-scroll" id="collectionScroll">
+        <div class="collection-track" id="collectionTrack">
+          <a class="card" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Signature%20Sandwich."><span class="new-pill">NEW</span><figure><img src="assets/hero-sandwich.webp" alt="Signature Bakebrewz Sandwich — Caprese in focaccia"></figure><span class="card-foot"><b>Signature Sandwich</b><span>Caprese in focaccia</span></span></a>
+          <a class="card alt" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Sizzling%20Brownie."><figure><img src="assets/sizzling-brownie.webp" alt="Sizzling brownie with vanilla ice cream and chocolate sauce"></figure><span class="card-foot"><b>Sizzling Brownie</b><span>Hot plate, vanilla ice cream</span></span></a>
+          <a class="card" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Golden%20Delight%20Waffle."><figure><img src="assets/golden-waffle.webp" alt="Golden Delight Waffle dipped in chocolate"></figure><span class="card-foot"><b>Golden Delight Waffle</b><span>Dipped in chocolate</span></span></a>
+          <a class="card alt" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20a%20Cloud%20Coffee%20Brew."><figure><img src="assets/cloud-coffee.webp" alt="Cloud Coffee Brew — iced coffee"></figure><span class="card-foot"><b>Cloud Coffee Brew</b><span>Iced coffee, brewed in store</span></span></a>
+          <a class="card" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20a%20designer%20celebration%20cake."><figure><img src="assets/designer-cake.webp" alt="Designer celebration cake — two-tier pink cake with flowers and a fairy topper"></figure><span class="card-foot"><b>Designer Celebration Cakes</b><span>Made to order</span></span></a>
+        </div>
       </div>
     </div>
-    <div class="collection-bar"><span>5 signatures</span><span>Hover to see Evening</span><span>No prices online — ask on WhatsApp</span></div>
   </section>
 
-  <!-- 5. REVIEWS -->
-  <section class="reviews" id="reviews">
-    <p class="type-tag">60+ five-star Google reviews</p>
-    <h2 class="type-display reveal">What KPHB<br>says about us</h2>
-    <div class="review-grid">
-      <div class="review reveal"><div class="stars">★★★★★</div><p>Five stars on Google.</p><cite>Sampath K. — Google review</cite></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>Five stars on Google.</p><cite>Ajay S. — Google review</cite></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>Five stars on Google.</p><cite>Manas D. — Google review</cite></div>
+  <!-- 4. STORIES — dark -->
+  <section class="stories" id="stories">
+    <h2 class="type-display reveal"><span class="line"><span class="swash">M</span>ornings,</span><span class="line indent-1">evenings,</span><span class="line indent-2">celebrations</span></h2>
+    <div class="story-viewer reveal" id="storyViewer">
+      <figure class="story-photo"><img id="storyPhoto" src="assets/hero-sandwich.webp" alt="Signature Bakebrewz Sandwich at Bakebrewz"></figure>
+      <div class="thumbs" id="storyThumbs">
+        <button class="active" data-i="0" aria-label="Morning story"><img src="assets/hero-sandwich.webp" alt=""></button>
+        <button data-i="1" aria-label="Evening story"><img src="assets/sizzling-brownie.webp" alt=""></button>
+        <button data-i="2" aria-label="Celebration story"><img src="assets/designer-cake.webp" alt=""></button>
+      </div>
+      <div class="story-text">
+        <p class="type-tag" id="storyTab">Morning</p>
+        <h3 class="type-display" id="storyHead"><span>A sandwich</span><span>at eleven</span><span>in KPHB</span></h3>
+        <p class="story-body-text" id="storyBody">The cafe opens at 11:00 and the first order is almost always the same: the Signature Sandwich — Caprese in focaccia, artisanal bread, fresh tomatoes, mozzarella and basil.</p>
+        <blockquote><p id="storyQuote">“Five stars on Google.”</p><cite id="storyCite">Sampath K. — Google review</cite></blockquote>
+      </div>
+      <div class="story-nav">
+        <span class="pager" id="storyPager">01 ——— 03</span>
+        <a class="under" id="storyOrder" href="https://wa.me/919163532292?text=Hi%20Bakebrewz%2C%20I%20want%20the%20Signature%20Sandwich.">Order this on WhatsApp ↗</a>
+        <div class="prevnext"><button id="storyPrev" aria-label="Previous story">←</button><button id="storyNext" class="on" aria-label="Next story">→</button></div>
+      </div>
     </div>
-    <ul class="points"><li>Great taste</li><li>Lovely ambience</li><li>Great quality</li><li>Fair prices</li><li>Great service</li><li>Highly recommended</li></ul>
-    <p style="margin-top:calc(20 * var(--ut));color:#9b856a;font-size:calc(12 * var(--ut))">Reviewer names and five-star ratings are from Bakebrewz's own post. The six points above are Bakebrewz's own words about why foodies love them.</p>
+    <p class="stories-note">Reviewer names and five-star ratings are from Bakebrewz's own post. No review words were invented.</p>
   </section>
 
-  <!-- 6. CLOSING -->
+  <!-- 5. CLOSING -->
   <section class="closing">
-    <img src="assets/designer-cake.webp" alt="Designer celebration cake at Bakebrewz in the evening">
-    <div class="inner">
-      <h2 class="type-display reveal">Hungry yet?</h2>
-      <p>Five signatures, made in KPHB. Sandwich, brownie, waffle or cake — pick the one that fits your table.</p>
-      <a class="btn" href="#signatures">See the signatures</a>
+    <img src="assets/cafe-scene.webp" alt="Bakebrewz in the evening — booth, armchair and the cake display case">
+    <div class="closing-head">
+      <h2 class="type-display reveal"><span class="line"><span class="swash">F</span>ound</span><span class="line indent-1">your table?</span></h2>
+      <p class="reveal">Five signatures, baked fresh in KPHB. Sandwich, brownie, waffle or cake — pick the one that fits the table you found.</p>
+      <a class="circle-btn reveal" href="#signatures"><span>See the<br>signatures</span><i>↗</i></a>
     </div>
   </section>
 
-  <!-- 7. ASSURANCES -->
+  <!-- 6. ASSURANCES -->
   <section class="assurances">
-    <div><h3>Made in KPHB</h3><p>Small-batch bakes, made in our kitchen in KPHB Phase 6 — not shipped in from elsewhere.</p></div>
-    <div><h3>Order on WhatsApp</h3><p>No app, no account. Call or WhatsApp 91635 32292 and your order is in.</p></div>
-    <div><h3>Cakes to order</h3><p>Designer celebration cakes for birthdays, baby showers, weddings and engagements.</p></div>
-    <div><h3>60+ five stars</h3><p>60+ five-star Google reviews — great taste, great service, highly recommended.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8c0 4 2 6 5 6s5-2 5-6M7 8c-2 1-3 3-3 5M17 8c2 1 3 3 3 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><h3>Made fresh in KPHB</h3><p>Small-batch bakes, made in our kitchen in KPHB Phase 6 — not shipped in from elsewhere.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v9H9l-5 4V6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><h3>Order on WhatsApp</h3><p>No app, no account. Call or WhatsApp 91635 32292 and your order is in.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M6 20v-6h12v6M8 14V9h8v5M12 9V5M12 5c-1.5 0-2-1-2-2M12 5c1.5 0 2-1 2-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><h3>Cakes to order</h3><p>Designer celebration cakes for birthdays, baby showers, weddings and engagements.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><h3>See it at both hours</h3><p>Every bake is shown at 11:00 and at 22:00 — morning bake, evening glow.</p></div>
   </section>
 
-  <!-- 8. FOOTER -->
+  <!-- 7. FOOTER -->
   <footer id="visit">
     <div class="foot-grid">
-      <div><div class="brand">Bakebrewz</div><p class="note">Bakery &amp; Cafe — KPHB Phase 6, Hyderabad. Slice. Sip. Savour. Trust and quality, that is what we believe in.</p><a class="btn" href="https://wa.me/919163532292" target="_blank" rel="noopener">Order on WhatsApp</a></div>
       <div><h4>Signatures</h4><ul><li>Signature Sandwich</li><li>Sizzling Brownie</li><li>Golden Delight Waffle</li><li>Cloud Coffee Brew</li><li>Designer Cakes</li></ul></div>
-      <div><h4>Visit</h4><ul><li>G floor, H No. 16-31-575</li><li>KPHB 6th Phase Rd</li><li>Kukatpally, Hyderabad 500085</li><li><a href="https://maps.google.com/?q=17.486888,78.388369" target="_blank" rel="noopener">Open in Google Maps →</a></li></ul></div>
-      <div><h4>Hours &amp; contact</h4><ul><li>Sun 08:00 – 22:00</li><li>Tue – Wed 11:00 – 22:00</li><li>Thu 10:00 – 22:00</li><li>Fri – Sat 11:00 – 22:00</li><li>Monday hours not listed</li><li>Call / WhatsApp: 91635 32292</li><li><a href="https://www.instagram.com/bakebrewz" target="_blank" rel="noopener">Instagram @bakebrewz →</a></li></ul></div>
+      <div><h4>For celebrations</h4><ul><li>Wedding cakes</li><li>Baby shower</li><li>Themed kids cakes</li><li>Bento cakes</li><li>Made to order</li><li>Request a cake</li></ul></div>
+      <div><h4>Bakebrewz</h4><ul><li><a href="materia.html">Making</a></li><li><a href="#story">About us</a></li><li><a href="#stories">Stories</a></li><li><a href="https://wa.me/919163532292" target="_blank" rel="noopener">Contact</a></li></ul></div>
+      <div class="newsletter"><h4>Letters from KPHB</h4><p>One note a month: new bakes, new flavours, and the cake of the month.</p>
+        <form id="newsForm"><input type="email" required placeholder="Your email" aria-label="Your email"><button type="submit" aria-label="Send">→</button></form>
+        <label><input type="checkbox" id="newsCheck"> Send me one note. See <a href="#visit">Privacy</a>.</label>
+        <p class="news-done" id="newsDone" hidden>Thanks — sample form, no email was sent.</p>
+      </div>
+      <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
     </div>
-    <div class="foot-bottom"><span>© 2026 Bakebrewz — Sample homepage by The Mind Curator Studio</span><span>Menu prices on WhatsApp — no prices shown here</span><a href="#top">Back to top ↑</a></div>
+    <div class="foot-bottom"><span><a class="wordmark" href="#top">Bakebrewz</a><i></i>Sample homepage by The Mind Curator Studio.</span><span class="social"><a href="https://www.instagram.com/bakebrewz" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a></span><span><a href="#visit">Terms</a> · <a href="#visit">Privacy</a> · <a href="#visit">Cookies</a></span><span>© 2026 Bakebrewz</span></div>
   </footer>
 </main>
 
