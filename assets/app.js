@@ -19,7 +19,7 @@
     creamSections.forEach(function(s){ var r=s.getBoundingClientRect(); if(r.top<=70 && r.bottom>70) onLight=true; });
     header.classList.toggle('on-light', onLight);
   }
-  window.addEventListener('scroll', onScrollHeader, {passive:true}); onScrollHeader();
+  window.addEventListener('scroll', function(){ onScrollHeader(); header.classList.toggle('scrolled', window.scrollY>40); }, {passive:true}); onScrollHeader(); header.classList.toggle('scrolled', window.scrollY>40);
 
   // Reveal on scroll (works without GSAP)
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.15});
